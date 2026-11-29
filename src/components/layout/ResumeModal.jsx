@@ -21,6 +21,16 @@ export default function ResumeModal({ isOpen, onClose }) {
     };
   }, [isOpen, onClose]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+
+    window.dataLayer = window.dataLayer || [];
+
+    window.dataLayer.push({
+      event: 'view_resume',
+    });
+  }, [isOpen]);
+
   if (!isOpen) return null;
 
   return (
@@ -73,6 +83,15 @@ export default function ResumeModal({ isOpen, onClose }) {
 
           <a
             href="mailto:camiloalegre11@gmail.com?subject=Portfolio%20Inquiry%20%E2%80%94%20Resume%20Request"
+            onClick={() => {
+              window.dataLayer = window.dataLayer || [];
+
+              window.dataLayer.push({
+                event: 'click_resume_request',
+                link_text: 'Request Direct PDF via Email',
+                link_url: 'mailto:camiloalegre11@gmail.com',
+              });
+            }}
             className={`${styles.actionBtn} ${styles.secondaryAction}`}
           >
             <Mail size={18} />
