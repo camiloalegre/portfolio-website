@@ -9,6 +9,18 @@ import styles from '../../styles/projects.module.css';
 export default function ProjectCard({ project, tier = 1 }) {
   const isHero = tier === 1;
 
+  const handleProjectCardClick = () => {
+    window.dataLayer = window.dataLayer || [];
+
+    window.dataLayer.push({
+      event: 'click_project_card',
+      project_id: project.id,
+      project_name: project.title,
+      project_category: project.category,
+      link_url: `/project/${project.id}`,
+    });
+  };
+
   const getTierClass = (t) => {
     switch (t) {
       case 1: return styles.cardTier1;
@@ -70,12 +82,12 @@ export default function ProjectCard({ project, tier = 1 }) {
               {project.primaryLink.label} <ExternalLink size={15} />
             </a>
           ) : (
-            <Link href={`/project/${project.id}`} className={styles.viewCaseBtn}>
+            <Link href={`/project/${project.id}`} className={styles.viewCaseBtn} onClick={handleProjectCardClick}>
               View Case Study <ArrowRight size={16} />
             </Link>
           )}
           {project.primaryLink && (
-            <Link href={`/project/${project.id}`} className={styles.caseStudyLink}>
+            <Link href={`/project/${project.id}`} className={styles.caseStudyLink} onClick={handleProjectCardClick}>
               Case study <ArrowRight size={14} />
             </Link>
           )}
