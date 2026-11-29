@@ -21,20 +21,20 @@ export default function Navbar() {
   }, []);
 
   const navItems = [
-    { label: 'About', href: '#about' },
-    { label: 'Projects', href: '#projects' },
-    { label: 'Skills', href: '#skills' },
-    { label: 'Experience', href: '#experience' },
-    { label: 'Education', href: '#education' },
-    { label: 'Certifications', href: '#certifications' },
-    { label: 'Contact', href: '#contact' },
+    { label: 'About', href: '/#about' },
+    { label: 'Projects', href: '/#projects' },
+    { label: 'Skills', href: '/#skills' },
+    { label: 'Experience', href: '/#experience' },
+    { label: 'Education', href: '/#education' },
+    { label: 'Certifications', href: '/#certifications' },
+    { label: 'Contact', href: '/#contact' },
   ];
 
   return (
     <>
       <header className={`${styles.header} ${isScrolled ? styles.scrolled : ''}`}>
         <div className={`container ${styles.navContainer}`}>
-          <Link href="#hero" className={styles.brand}>
+          <Link href="/#hero" className={styles.brand}>
             <div className={styles.brandDot} />
             <span className={styles.brandName}>Camilo Alegre</span>
             <span className={styles.brandTitle}>Data Portfolio</span>
