@@ -64,6 +64,35 @@ export default function Hero() {
     return () => clearTimeout(timer);
   }, [displayedText, isDeleting, roleIndex]);
 
+
+  const handleSocialClick = (item) => {
+    window.dataLayer = window.dataLayer || [];
+
+    const isEmail = item.url.startsWith('mailto:');
+
+    if (isEmail) {
+      window.dataLayer.push({
+        event: 'click_email',
+        link_url: item.url,
+        link_text: item.name,
+      });
+      return;
+    }
+
+    window.dataLayer.push({
+      event: 'click_social_link',
+      social_platform: item.name,
+      link_url: item.url,
+      link_text: item.name,
+      link_domain: new URL(item.url).hostname,
+    });
+  };
+
+
+
+
+
+  
   const getIcon = (iconName) => {
     switch (iconName) {
       case 'Linkedin': return <LinkedinIcon size={18} />;
@@ -127,6 +156,7 @@ export default function Hero() {
               <a
                 key={item.name}
                 href={item.url}
+                onClick={() => handleSocialClick(item)}
                 target={item.url.startsWith('mailto:') ? '_self' : '_blank'}
                 rel="noopener noreferrer"
                 className={styles.socialIconBtn}
