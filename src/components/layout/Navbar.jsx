@@ -30,6 +30,17 @@ export default function Navbar() {
     { label: 'Contact', href: '/#contact' },
   ];
 
+  const handleNavClick = (item) => {
+    window.dataLayer = window.dataLayer || [];
+
+    window.dataLayer.push({
+      event: 'click_nav_link',
+      link_text: item.label,
+      link_url: item.href,
+      link_location: 'navbar',
+    });
+  };
+
   return (
     <>
       <header className={`${styles.header} ${isScrolled ? styles.scrolled : ''}`}>
@@ -44,7 +55,11 @@ export default function Navbar() {
             <ul className={styles.navLinks}>
               {navItems.map((item) => (
                 <li key={item.label}>
-                  <Link href={item.href} className={styles.navLink}>
+                  <Link
+                    href={item.href}
+                    className={styles.navLink}
+                    onClick={() => handleNavClick(item)}
+                  >
                     {item.label}
                   </Link>
                 </li>
@@ -79,7 +94,10 @@ export default function Navbar() {
                 key={item.label}
                 href={item.href}
                 className={styles.mobileNavLink}
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={() => {
+                  handleNavClick(item);
+                  setMobileMenuOpen(false);
+                }}
               >
                 {item.label}
               </Link>
