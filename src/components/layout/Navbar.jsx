@@ -45,7 +45,20 @@ export default function Navbar() {
     <>
       <header className={`${styles.header} ${isScrolled ? styles.scrolled : ''}`}>
         <div className={`container ${styles.navContainer}`}>
-          <Link href="/#hero" className={styles.brand}>
+          <Link
+            href="/#hero"
+            className={styles.brand}
+            onClick={() => {
+              window.dataLayer = window.dataLayer || [];
+
+              window.dataLayer.push({
+                event: 'click_back_to_top',
+                link_text: 'Camilo Alegre',
+                link_url: '/#hero',
+                link_location: 'navbar_brand',
+              });
+            }}
+          >
             <div className={styles.brandDot} />
             <span className={styles.brandName}>Camilo Alegre</span>
             <span className={styles.brandTitle}>Data Portfolio</span>
